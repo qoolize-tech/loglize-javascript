@@ -6,12 +6,13 @@
     "packages/core",
     "packages/browser",
     "packages/node",
-    "packages/cli"
+    "packages/cli",
+    "packages/replay"
   ],
   "scripts": {
-    "build": "npm run build -w @loglize/core && npm run build -w @loglize/browser -w @loglize/node -w @loglize/cli",
-    "test": "npm run build && npm test -w @loglize/core -w @loglize/browser -w @loglize/node -w @loglize/cli",
-    "typecheck": "npm run build -w @loglize/core && tsc -p packages/core/tsconfig.json --noEmit && tsc -p packages/browser/tsconfig.json --noEmit && tsc -p packages/node/tsconfig.json --noEmit && tsc -p packages/cli/tsconfig.json --noEmit"
+    "build": "npm run build -w @loglize/core && npm run build -w @loglize/browser -w @loglize/node -w @loglize/cli -w @loglize/replay",
+    "test": "npm run build && npm test -w @loglize/core -w @loglize/browser -w @loglize/node -w @loglize/cli -w @loglize/replay",
+    "typecheck": "npm run build -w @loglize/core && tsc -p packages/core/tsconfig.json --noEmit && tsc -p packages/browser/tsconfig.json --noEmit && tsc -p packages/node/tsconfig.json --noEmit && tsc -p packages/cli/tsconfig.json --noEmit && tsc -p packages/replay/tsconfig.json --noEmit"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

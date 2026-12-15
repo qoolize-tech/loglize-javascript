@@ -28,7 +28,7 @@ jobs:
       - name: Versions match the tag
         run: |
           tag="${GITHUB_REF_NAME#v}"
-          for p in core browser node cli; do
+          for p in core browser node cli replay; do
             v=$(node -p "require('./packages/$p/package.json').version")
             [ "$v" = "$tag" ] || { echo "::error::packages/$p is $v, tag is $tag"; exit 1; }
           done
@@ -37,7 +37,7 @@ jobs:
           CHROME_PATH: /usr/bin/google-chrome
       # core first: browser and node depend on it.
       - run: |
-          for p in core browser node cli; do
+          for p in core browser node cli replay; do
             npm publish -w "@loglize/$p" --access public --provenance
           done
         env:
