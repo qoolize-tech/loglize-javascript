@@ -99,7 +99,7 @@ describe("node", () => {
     Loglize.captureException(new Error("direct"));
     await Loglize.flush(2000);
     const g = ingest.got.find((x) => x.items.some((i) => i.payload.exception?.values?.[0]?.value === "direct"))!;
-    assert.match(String(g.headers["x-loglize-auth"]), /^Loglize key=testkey, version=1, client=loglize\.javascript\.node\/0\.1\.0$/);
+    assert.match(String(g.headers["x-loglize-auth"]), /^Loglize key=testkey, version=1, client=loglize\.javascript\.node\/\d+\.\d+\.\d+$/);
     const ev = g.items[0].payload;
     assert.equal(ev.platform, "node");
     assert.equal(ev.release, "api@2.0.0");

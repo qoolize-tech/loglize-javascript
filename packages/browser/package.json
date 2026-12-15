@@ -1,6 +1,6 @@
 {
   "name": "@loglize/browser",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Loglize for web apps: errors, page and navigation traces, Web Vitals, breadcrumbs, logs, release health and a feedback form.",
   "license": "MIT",
   "repository": {
@@ -23,7 +23,7 @@
   ],
   "sideEffects": false,
   "dependencies": {
-    "@loglize/core": "0.1.0"
+    "@loglize/core": "0.1.1"
   },
   "devDependencies": {
     "esbuild": "^0.25.0",

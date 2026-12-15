@@ -1,6 +1,6 @@
 {
   "name": "@loglize/core",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Loglize SDK core: client, scopes, tracing, envelopes. Use @loglize/browser or @loglize/node.",
   "license": "MIT",
   "repository": { "type": "git", "url": "https://github.com/qoolize-tech/loglize-javascript", "directory": "packages/core" },

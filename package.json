@@ -5,12 +5,13 @@
   "workspaces": [
     "packages/core",
     "packages/browser",
-    "packages/node"
+    "packages/node",
+    "packages/cli"
   ],
   "scripts": {
-    "build": "npm run build -w @loglize/core && npm run build -w @loglize/browser -w @loglize/node",
-    "test": "npm run build && npm test -w @loglize/core -w @loglize/browser -w @loglize/node",
-    "typecheck": "npm run build -w @loglize/core && tsc -p packages/core/tsconfig.json --noEmit && tsc -p packages/browser/tsconfig.json --noEmit && tsc -p packages/node/tsconfig.json --noEmit"
+    "build": "npm run build -w @loglize/core && npm run build -w @loglize/browser -w @loglize/node -w @loglize/cli",
+    "test": "npm run build && npm test -w @loglize/core -w @loglize/browser -w @loglize/node -w @loglize/cli",
+    "typecheck": "npm run build -w @loglize/core && tsc -p packages/core/tsconfig.json --noEmit && tsc -p packages/browser/tsconfig.json --noEmit && tsc -p packages/node/tsconfig.json --noEmit && tsc -p packages/cli/tsconfig.json --noEmit"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

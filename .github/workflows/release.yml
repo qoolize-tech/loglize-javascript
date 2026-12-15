@@ -1,5 +1,5 @@
 name: release
-# Publishes @loglize/core, @loglize/browser and @loglize/node to npm when a GitHub release v<version> is published
+# Publishes @loglize/core, @loglize/browser, @loglize/node and @loglize/cli to npm when a GitHub release v<version> is published
 # (Releases -> Draft a new release -> tag v0.1.0 on main). The tag must match every package's version.
 # Packages carry npm provenance (built by this workflow, from this commit).
 #
@@ -28,7 +28,7 @@ jobs:
       - name: Versions match the tag
         run: |
           tag="${GITHUB_REF_NAME#v}"
-          for p in core browser node; do
+          for p in core browser node cli; do
             v=$(node -p "require('./packages/$p/package.json').version")
             [ "$v" = "$tag" ] || { echo "::error::packages/$p is $v, tag is $tag"; exit 1; }
           done
@@ -37,7 +37,7 @@ jobs:
           CHROME_PATH: /usr/bin/google-chrome
       # core first: browser and node depend on it.
       - run: |
-          for p in core browser node; do
+          for p in core browser node cli; do
             npm publish -w "@loglize/$p" --access public --provenance
           done
         env:

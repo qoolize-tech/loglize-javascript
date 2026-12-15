@@ -1,0 +1,5 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "rootDir": ".", "outDir": "dist-test", "module": "CommonJS", "moduleResolution": "Node10", "declaration": false, "noUnusedLocals": false, "lib": ["ES2022", "DOM"], "types": ["node"] },
+  "include": ["test", "src"]
+}

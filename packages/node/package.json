@@ -1,6 +1,6 @@
 {
   "name": "@loglize/node",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Loglize for Node.js: errors, traces, logs, metrics, cron monitors and release health.",
   "license": "MIT",
   "repository": { "type": "git", "url": "https://github.com/qoolize-tech/loglize-javascript", "directory": "packages/node" },
@@ -12,7 +12,7 @@
   },
   "files": ["dist"],
   "engines": { "node": ">=20" },
-  "dependencies": { "@loglize/core": "0.1.0" },
+  "dependencies": { "@loglize/core": "0.1.1" },
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.json && tsc -p tsconfig.cjs.json && node ../../scripts/mark-dist.mjs",
     "test": "rm -rf dist-test && tsc -p tsconfig.test.json && node --test dist-test/test/*.test.js"
