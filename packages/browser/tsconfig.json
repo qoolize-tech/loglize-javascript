@@ -1,0 +1,5 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "rootDir": "src", "outDir": "dist/esm", "module": "ES2020", "moduleResolution": "Bundler" },
+  "include": ["src"]
+}
