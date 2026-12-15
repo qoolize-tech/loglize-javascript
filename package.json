@@ -2,15 +2,21 @@
   "name": "loglize-javascript",
   "private": true,
   "description": "Loglize SDKs for JavaScript",
-  "workspaces": ["packages/core", "packages/browser", "packages/node"],
+  "workspaces": [
+    "packages/core",
+    "packages/browser",
+    "packages/node"
+  ],
   "scripts": {
     "build": "npm run build -w @loglize/core && npm run build -w @loglize/browser -w @loglize/node",
     "test": "npm run build && npm test -w @loglize/core -w @loglize/browser -w @loglize/node",
-    "typecheck": "tsc -p packages/core/tsconfig.json --noEmit && tsc -p packages/browser/tsconfig.json --noEmit && tsc -p packages/node/tsconfig.json --noEmit"
+    "typecheck": "npm run build -w @loglize/core && tsc -p packages/core/tsconfig.json --noEmit && tsc -p packages/browser/tsconfig.json --noEmit && tsc -p packages/node/tsconfig.json --noEmit"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
     "typescript": "~5.9.3"
   },
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  }
 }
