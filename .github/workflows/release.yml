@@ -1,0 +1,47 @@
+name: release
+# Publishes @loglize/core, @loglize/browser and @loglize/node to npm when a v<version> tag is pushed
+# (git tag v0.1.0 && git push origin v0.1.0). The tag must match every package's version.
+# Packages carry npm provenance (built by this workflow, from this commit).
+#
+# Needs secrets.NPM_TOKEN: an npm granular access token for the @loglize organisation (read and write), until npm
+# trusted publishing is set up for each package; then the token can be removed.
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+          cache: npm
+      - run: npm ci
+      - name: Versions match the tag
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          for p in core browser node; do
+            v=$(node -p "require('./packages/$p/package.json').version")
+            [ "$v" = "$tag" ] || { echo "::error::packages/$p is $v, tag is $tag"; exit 1; }
+          done
+      - run: npm test
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+      # core first: browser and node depend on it.
+      - run: |
+          for p in core browser node; do
+            npm publish -w "@loglize/$p" --access public --provenance
+          done
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: GitHub release with the CDN bundle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" packages/browser/dist/loglize.min.js packages/browser/dist/loglize.min.js.map --generate-notes
