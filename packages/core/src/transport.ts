@@ -66,8 +66,16 @@ export function createTransport(options: TransportOptions, makeRequest: MakeRequ
         drop(env, "queue_overflow");
         return Promise.resolve();
       }
+      // Serialized now: payloads are snapshots of the moment they were sent, whatever changes later.
+      let body: string | Uint8Array;
+      try {
+        body = serializeEnvelope(env);
+      } catch {
+        drop(env, "send_error");
+        return Promise.resolve();
+      }
       const p = Promise.resolve()
-        .then(() => makeRequest({ body: serializeEnvelope(env) }))
+        .then(() => makeRequest({ body }))
         .then(
           (res) => {
             limits = updateRateLimits(limits, res);

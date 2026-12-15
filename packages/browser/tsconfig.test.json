@@ -1,5 +1,17 @@
 {
   "extends": "../../tsconfig.base.json",
-  "compilerOptions": { "rootDir": ".", "outDir": "dist-test", "module": "CommonJS", "moduleResolution": "Node10", "declaration": false, "noUnusedLocals": false },
-  "include": ["test"]
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": "dist-test",
+    "module": "CommonJS",
+    "moduleResolution": "Node10",
+    "declaration": false,
+    "noUnusedLocals": false,
+    "types": [
+      "node"
+    ]
+  },
+  "include": [
+    "test"
+  ]
 }

@@ -1,0 +1,37 @@
+{
+  "name": "@loglize/browser",
+  "version": "0.1.0",
+  "description": "Loglize for web apps: errors, page and navigation traces, Web Vitals, breadcrumbs, logs, release health and a feedback form.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qoolize-tech/loglize-javascript",
+    "directory": "packages/browser"
+  },
+  "main": "dist/cjs/index.js",
+  "module": "dist/esm/index.js",
+  "types": "dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/esm/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "dependencies": {
+    "@loglize/core": "0.1.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "happy-dom": "^20.0.0",
+    "playwright-core": "^1.66.0"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json && tsc -p tsconfig.cjs.json && node ../../scripts/mark-dist.mjs && esbuild dist/esm/index.js --bundle --format=iife --global-name=Loglize --minify --sourcemap --target=es2020 --outfile=dist/loglize.min.js",
+    "test": "rm -rf dist-test && tsc -p tsconfig.test.json && node --test dist-test/test/*.test.js"
+  }
+}
