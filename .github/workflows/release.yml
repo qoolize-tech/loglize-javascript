@@ -1,18 +1,19 @@
 name: release
-# Publishes @loglize/core, @loglize/browser and @loglize/node to npm when a v<version> tag is pushed
-# (git tag v0.1.0 && git push origin v0.1.0). The tag must match every package's version.
+# Publishes @loglize/core, @loglize/browser and @loglize/node to npm when a GitHub release v<version> is published
+# (Releases -> Draft a new release -> tag v0.1.0 on main). The tag must match every package's version.
 # Packages carry npm provenance (built by this workflow, from this commit).
 #
 # Needs secrets.NPM_TOKEN: an npm granular access token for the @loglize organisation (read and write), until npm
 # trusted publishing is set up for each package; then the token can be removed.
 on:
-  push:
-    tags: ["v*"]
+  release:
+    types: [published]
 permissions:
   contents: write
   id-token: write
 jobs:
   publish:
+    if: startsWith(github.event.release.tag_name, 'v')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -41,7 +42,7 @@ jobs:
           done
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-      - name: GitHub release with the CDN bundle
+      - name: CDN bundle on the release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" packages/browser/dist/loglize.min.js packages/browser/dist/loglize.min.js.map --generate-notes
+        run: gh release upload "$GITHUB_REF_NAME" packages/browser/dist/loglize.min.js packages/browser/dist/loglize.min.js.map --clobber
